@@ -1,0 +1,64 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Coppel
+{
+    public partial class Form1 : Form
+    {
+        private CoppelDataSet datos;
+
+        private CoppelDataSetTableAdapters.EmpleadoTableAdapter EmpleadoTA;
+        private CoppelDataSetTableAdapters.Centro_TrabajoTableAdapter Centro_TrabajoTA;
+        private CoppelDataSetTableAdapters.PuestosTableAdapter PuestosTA;
+        private CoppelDataSetTableAdapters.DirectivosTableAdapter DirectivosTA;
+        public Form1()
+        {
+            InitializeComponent();
+            datos = new CoppelDataSet();
+            EmpleadoTA = new CoppelDataSetTableAdapters.EmpleadoTableAdapter();
+            Centro_TrabajoTA = new CoppelDataSetTableAdapters.Centro_TrabajoTableAdapter();
+            PuestosTA = new CoppelDataSetTableAdapters.PuestosTableAdapter();
+            DirectivosTA = new CoppelDataSetTableAdapters.DirectivosTableAdapter();
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Vacio por que no se necesita nada aqui
+        }
+
+        
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                //Llenar las tablas desde la base de datos
+                EmpleadoTA.Fill(datos.Empleado);
+                Centro_TrabajoTA.Fill(datos.Centro_Trabajo);
+                PuestosTA.Fill(datos.Puestos);
+                DirectivosTA.Fill(datos.Directivos);
+
+                //Enlazar los DataGridView con los DataTable
+                dgvEmpleado.DataSource = datos.Empleado;
+                dgvCentro_Trabajo.DataSource = datos.Centro_Trabajo;
+                dgvPuestos.DataSource = datos.Puestos;
+                dgvDirectivos.DataSource = datos.Directivos;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error al cargar los datos desde la base de datos:\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                    );
+            }
+        }
+    }
+}
